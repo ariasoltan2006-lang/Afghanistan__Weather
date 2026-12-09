@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ساعت دیجیتالی افغانستان</title>
+
+<style>
+body {
+  margin: 0;
+  background: #100b24;
+  font-family: Tahoma, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.clock-box {
+  background: linear-gradient(145deg,#171717,#050505);
+  border: 2px solid #ff3030;
+  border-radius: 18px;
+  padding: 25px 15px;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 0 25px #ff151555;
+}
+
+.clock {
+  direction: ltr;
+  color: #ff2929;
+  font-family: "Courier New", monospace;
+  font-size: clamp(38px, 12vw, 68px);
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px #ff2525,
+               0 0 20px #ff1010;
+}
+
+.date {
+  color: #ff7777;
+  font-size: 15px;
+  margin-top: 18px;
+}
+
+.zone {
+  color: #888;
+  font-size: 11px;
+  margin-top: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="clock-box">
+  <div class="clock" id="clock">00:00:00</div>
+  <div class="date" id="date"></div>
+  <div class="zone">AFGHANISTAN • KABUL TIME</div>
+</div>
+
+<script>
+function updateClock() {
+  const now = new Date();
+
+  document.getElementById("clock").textContent =
+    new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Kabul",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hourCycle: "h23"
+    }).format(now);
+
+  document.getElementById("date").textContent =
+    new Intl.DateTimeFormat("fa-AF", {
+      timeZone: "Asia/Kabul",
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    }).format(now);
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>
